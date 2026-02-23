@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Repositories -->
+    <bean id="artistRepository" class="org.example.repository.ArtistRepository"/>
+    <bean id="trackRepository" class="org.example.repository.TrackRepository"/>
+
+    <!-- Services -->
+    <bean id="artistService" class="org.example.service.ArtistService">
+        <constructor-arg ref = "artistRepository"/>
+    </bean>
+
+    <bean id="trackService" class="org.example.service.TrackService">
+        <constructor-arg ref = "artistRepository"/>
+        <constructor-arg ref = "trackRepository"/>
+    </bean>
+</beans>
