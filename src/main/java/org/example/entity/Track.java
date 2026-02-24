@@ -4,13 +4,24 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class Track {
+
     private int id;
     private String title;
     private String genre;
     private int duration;
     private String albumTitle;
 
-    private Set<Artist> artists = new HashSet<Artist>();
+    private Set<Artist> artists =  new HashSet<Artist>();
+
+    public Track(int id, String title, String genre,  int duration, String albumTitle) {
+        this.id = id;
+        this.title = title;
+        this.genre = genre;
+        this.duration = duration;
+        this.albumTitle = albumTitle;
+    }
+
+    public Track(){}
 
     public int getId() {
         return id;

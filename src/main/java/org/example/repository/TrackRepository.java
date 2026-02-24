@@ -2,33 +2,20 @@ package org.example.repository;
 
 import org.example.entity.Track;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class TrackRepository {
+public interface TrackRepository {
 
-    private List<Track> tracks = new ArrayList<>();
+    void deleteById(int id);
 
-    public void save (Track track) {
-        tracks.add(track);
-    }
+    void addTrack(Track track);
 
-    public Track findById(int id) {
-        for (Track track : tracks) {
-            if (track.getId() == id) {
-                return  track;
-            }
-        }
-        return null;
-    }
+    List<Track> getAllTracks();
 
-    public List<Track> findAll() {
-        return new ArrayList<>(tracks);
-    }
+    Track getById(int id);
 
-    public void deleteById(int id) {
-        tracks.removeIf(track -> track.getId() == id);
-    }
+
+
 
 
 }

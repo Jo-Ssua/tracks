@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music</title>
+</head>
+<body>
+
+    <h2>Artist List</h2>
+    {{ARTISTS}}
+
+    <h2>Track List</h2>
+    {{TRACKS}}
+
+    <h2>Add Artist</h2>
+    <form action="music" method="post">
+        <input type="hidden" name="action" value="addArtist"/>
+        ID: <input type="number" name="id">
+        Name: <input type="text" name="name"/>
+        Nationality: <input type="text" name="nationality">
+        <button type="submit"> Add Artist</button>
+    </form>
+
+    <h2>Add Track</h2>
+    <form action="music" method="post">
+
+        <input type="hidden" name="action" value="addTrack"/>
+        ID: <input type="number" name="id">
+        Title: <input type="text" name="title"/><br/>
+        Genre: <input type="text" name="genre"/><br/>
+        Duration: <input type="number" name="duration"/><br/>
+        Album: <input type="text" name="albumTitle"/><br/>
+
+        Artist IDs (separated by commas or spaces):
+        <input type="text" name="artistIds"/><br/>
+
+        <button type="submit">Add Track</button>
+    </form>
+
+    <h2>Delete Artist</h2>
+    <form action="music" method="post">
+        <input type="hidden" name="action" value="deleteArtist"/>
+        Artist ID: <input type="number" name="id"/>
+        <button type="submit">Delete Artist</button>
+    </form>
+
+    <hr/>
+
+    <h2>Delete Track</h2>
+    <form action="music" method="post">
+        <input type="hidden" name="action" value="deleteTrack"/>
+        Track ID: <input type="number" name="id"/>
+        <button type="submit">Delete Track</button>
+    </form>
+
+
+
+
+</body>
+</html>

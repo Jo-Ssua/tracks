@@ -1,42 +1,21 @@
 package org.example.repository;
 
 import org.example.entity.Artist;
+import org.example.entity.Track;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class ArtistRepository {
+public interface ArtistRepository {
 
-    private List<Artist> artists = new ArrayList<>();
+    void addArtist(Artist artist);
 
-    public void save(Artist artist) {
-        artists.add(artist);
-    }
+    Artist getArtist(int id);
 
-    public Artist findById(int id) {
-        for (Artist artist : artists) {
-            if (artist.getId() == id) {
-                return artist;
-            }
-        }
-        return null;
-    }
+    void deleteById(int id);
 
-    public List<Artist> findAll() {
-        return new ArrayList<>(artists);
-    }
+    List<Artist> getAllArtists();
 
-    public Artist findByName(String name) {
-        for (Artist artist : artists) {
-            if (artist.getName().equals(name)) {
-                return artist;
-            }
-        }
-        return null;
-    }
+    List<Track> getAllTracksByArtistId(int id);
 
-    public void deleteById(int id) {
-        artists.removeIf(artist -> artist.getId() == id);
-    }
 
 }
